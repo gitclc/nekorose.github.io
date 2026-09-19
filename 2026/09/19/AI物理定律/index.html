@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="AI 物理定律 摘自《AI协作产品设计头脑风暴》对话中提炼的硬性事实。本文只解释定律本身，不涉及任何产品设计。   概述这些定律描述的是大语言模型（LLM）在协作场景下不可违背的约束，类似物理学中的重力与摩擦力——承认它们，协作方式才不会脱离现实。 共 25 条主定律，另有一条对定律十二的深化补充（12-A）。  定律一：上下文窗口是有限且昂贵的解释 无论模型宣称支持多大的上下文，实际上都存在硬上">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI物理定律">
+<meta property="og:url" content="http://example.com/2026/09/19/AI%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B/index.html">
+<meta property="og:site_name" content="随便写写">
+<meta property="og:description" content="AI 物理定律 摘自《AI协作产品设计头脑风暴》对话中提炼的硬性事实。本文只解释定律本身，不涉及任何产品设计。   概述这些定律描述的是大语言模型（LLM）在协作场景下不可违背的约束，类似物理学中的重力与摩擦力——承认它们，协作方式才不会脱离现实。 共 25 条主定律，另有一条对定律十二的深化补充（12-A）。  定律一：上下文窗口是有限且昂贵的解释 无论模型宣称支持多大的上下文，实际上都存在硬上">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-19T06:33:30.000Z">
+<meta property="article:modified_time" content="2026-09-19T06:43:27.682Z">
+<meta property="article:author" content="nekorose">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="AI生成">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/2026/09/19/AI%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/09/19/AI%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B/","path":"2026/09/19/AI物理定律/","title":"AI物理定律"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AI物理定律 | 随便写写</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">随便写写</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">比昨天进步一点点就好</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#AI-%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B"><span class="nav-number">1.</span> <span class="nav-text">AI 物理定律</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A6%82%E8%BF%B0"><span class="nav-number">1.1.</span> <span class="nav-text">概述</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%B8%80%EF%BC%9A%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E6%98%AF%E6%9C%89%E9%99%90%E4%B8%94%E6%98%82%E8%B4%B5%E7%9A%84"><span class="nav-number">1.2.</span> <span class="nav-text">定律一：上下文窗口是有限且昂贵的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%8C%EF%BC%9AAI-%E6%97%A0%E6%8C%81%E4%B9%85%E8%AE%B0%E5%BF%86%EF%BC%8C%E6%AF%8F%E6%AC%A1%E8%B0%83%E7%94%A8%E9%83%BD%E6%98%AF%E2%80%9C%E9%87%8D%E6%96%B0%E6%8A%95%E8%83%8E%E2%80%9D"><span class="nav-number">1.3.</span> <span class="nav-text">定律二：AI 无持久记忆，每次调用都是“重新投胎”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%B8%89%EF%BC%9A%E8%83%BD%E5%8A%9B%E9%9C%80%E8%A6%81%E6%8F%90%E7%A4%BA%E8%AF%8D%E2%80%9C%E5%94%A4%E9%86%92%E2%80%9D"><span class="nav-number">1.4.</span> <span class="nav-text">定律三：能力需要提示词“唤醒”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%9B%9B%EF%BC%9A%E6%8E%A8%E7%90%86%E5%92%8C%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B%E6%98%AF%E9%BB%91%E7%9B%92"><span class="nav-number">1.5.</span> <span class="nav-text">定律四：推理和决策过程是黑盒</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%94%EF%BC%9A%E6%A8%A1%E5%9E%8B%E5%9C%A8%E4%BA%8B%E5%AE%9E%E7%B2%BE%E5%BA%A6%E4%B8%8A%E4%B8%8D%E5%8F%AF%E9%9D%A0%EF%BC%8C%E4%B8%94%E5%80%BE%E5%90%91%E4%BA%8E%E2%80%9C%E7%BC%96%E9%80%A0%E2%80%9D"><span class="nav-number">1.6.</span> <span class="nav-text">定律五：模型在事实精度上不可靠，且倾向于“编造”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%85%AD%EF%BC%9A%E5%8D%95%E6%AD%A5%E6%89%A7%E8%A1%8C%E4%B8%8D%E5%8F%AF%E9%9D%A0%EF%BC%8C%E9%9C%80%E8%A6%81%E5%BE%AA%E7%8E%AF%E9%97%AD%E7%8E%AF"><span class="nav-number">1.7.</span> <span class="nav-text">定律六：单步执行不可靠，需要循环闭环</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%B8%83%EF%BC%9A%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E6%98%AF%E6%A8%A1%E7%B3%8A%E7%9A%84%EF%BC%8C%E6%97%A0%E6%B3%95%E4%BF%9D%E8%AF%81%E7%B2%BE%E7%A1%AE%E6%8C%87%E4%BB%A4%E4%BC%A0%E9%80%92"><span class="nav-number">1.8.</span> <span class="nav-text">定律七：自然语言是模糊的，无法保证精确指令传递</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%85%AB%EF%BC%9A%E8%AE%B0%E5%BF%86%E7%9A%84%E4%BF%9D%E9%B2%9C%E5%92%8C%E4%B8%A2%E5%BC%83%E9%9C%80%E8%A6%81%E5%A4%96%E9%83%A8%E8%A7%84%E5%88%99%EF%BC%8C%E4%B8%8D%E8%83%BD%E4%BA%A4%E7%BB%99%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.9.</span> <span class="nav-text">定律八：记忆的保鲜和丢弃需要外部规则，不能交给模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%B9%9D%EF%BC%9A%E6%A8%A1%E5%9E%8B%E9%9C%80%E8%A6%81%E5%A4%96%E9%83%A8%E7%BB%99%E5%AE%9A%E7%9A%84%E2%80%9C%E5%AE%8C%E6%88%90-%E6%AD%A3%E7%A1%AE%E2%80%9D%E5%88%A4%E6%96%AD%E4%BF%A1%E5%8F%B7"><span class="nav-number">1.10.</span> <span class="nav-text">定律九：模型需要外部给定的“完成&#x2F;正确”判断信号</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%EF%BC%9A%E6%A6%82%E7%8E%87%E6%80%A7%E8%BE%93%E5%87%BA%E6%98%AF%E6%9C%AC%E8%B4%A8%EF%BC%8C%E5%AF%B9%E9%BD%90%E4%B8%8D%E6%98%AF%E4%B8%80%E6%AC%A1%E6%80%A7%E7%9A%84%EF%BC%8C%E6%98%AF%E6%8C%81%E7%BB%AD%E5%BE%AA%E7%8E%AF"><span class="nav-number">1.11.</span> <span class="nav-text">定律十：概率性输出是本质，对齐不是一次性的，是持续循环</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E4%B8%80%EF%BC%9A%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%94%9F%E6%88%90%E7%9A%84%E9%80%9F%E5%BA%A6%E4%B8%8D%E5%AF%B9%E7%A7%B0%EF%BC%8C%E9%AA%8C%E8%AF%81%E6%98%AF%E7%93%B6%E9%A2%88"><span class="nav-number">1.12.</span> <span class="nav-text">定律十一：验证与生成的速度不对称，验证是瓶颈</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E4%BA%8C%EF%BC%9A%E4%BA%BA%E7%B1%BB%E7%9A%84%E5%AE%A1%E9%98%85%E5%B8%A6%E5%AE%BD%E6%98%AF%E5%9B%BA%E5%AE%9A%E7%9A%84%E7%A1%AC%E9%99%90%E5%88%B6"><span class="nav-number">1.13.</span> <span class="nav-text">定律十二：人类的审阅带宽是固定的硬限制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B-12-A%EF%BC%9A%E5%AE%A1%E9%98%85%E9%80%9F%E5%BA%A6%E5%8F%96%E5%86%B3%E4%BA%8E%E5%9B%A0%E6%9E%9C%E9%93%BE%E7%9A%84%E5%AE%8C%E6%95%B4%E5%BA%A6%EF%BC%8C%E8%80%8C%E9%9D%9E%E4%BF%A1%E6%81%AF%E9%87%8F"><span class="nav-number">1.14.</span> <span class="nav-text">定律 12-A：审阅速度取决于因果链的完整度，而非信息量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E4%B8%89%EF%BC%9AAI-%E7%9A%84%E7%94%9F%E6%88%90%E6%98%AF%E6%A6%82%E7%8E%87%E9%87%87%E6%A0%B7%EF%BC%8C%E4%B8%8D%E6%98%AF%E7%A9%B7%E4%B8%BE%E5%AF%BB%E4%BC%98"><span class="nav-number">1.15.</span> <span class="nav-text">定律十三：AI 的生成是概率采样，不是穷举寻优</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E5%9B%9B%EF%BC%9A%E6%96%B9%E6%A1%88%E9%9C%80%E8%A6%81%E5%88%86%E7%A6%BB%E4%B8%BA%E2%80%9C%E5%86%B3%E7%AD%96%E5%B1%82%E2%80%9D%E5%92%8C%E2%80%9C%E8%A7%84%E7%BA%A6%E5%B1%82%E2%80%9D"><span class="nav-number">1.16.</span> <span class="nav-text">定律十四：方案需要分离为“决策层”和“规约层”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E4%BA%94%EF%BC%9A%E8%A7%84%E7%BA%A6%E6%98%AF%E6%89%A7%E8%A1%8C%E6%9C%9F%E4%B8%8D%E5%8F%AF%E5%8F%98%E7%9A%84%E7%A1%AC%E7%BA%A6%E6%9D%9F"><span class="nav-number">1.17.</span> <span class="nav-text">定律十五：规约是执行期不可变的硬约束</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E5%85%AD%EF%BC%9AAI-%E4%B8%8D%E6%84%9F%E7%9F%A5%E6%84%8F%E5%9B%BE%E5%B1%82%E7%BA%A7%EF%BC%8C%E9%BB%98%E8%AE%A4%E5%80%BE%E5%90%91%E4%BA%8E%E8%B7%B3%E5%90%91%E6%89%A7%E8%A1%8C%E5%B1%82"><span class="nav-number">1.18.</span> <span class="nav-text">定律十六：AI 不感知意图层级，默认倾向于跳向执行层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E4%B8%83%EF%BC%9AAI-%E4%BE%9D%E8%B5%96%E4%BF%A1%E5%8F%B7%E5%BC%BA%E5%BA%A6%E6%9D%A5%E5%88%A4%E6%96%AD%E4%BC%98%E5%85%88%E7%BA%A7%E5%92%8C%E4%B8%8D%E5%8F%AF%E5%8D%8F%E5%95%86%E6%80%A7"><span class="nav-number">1.19.</span> <span class="nav-text">定律十七：AI 依赖信号强度来判断优先级和不可协商性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E5%85%AB%EF%BC%9AAI-%E4%B8%8D%E6%84%9F%E7%9F%A5%E7%94%A8%E6%88%B7%E7%9A%84%E8%AE%A4%E7%9F%A5%E7%8A%B6%E6%80%81%EF%BC%8C%E9%BB%98%E8%AE%A4%E8%BE%93%E5%87%BA%E6%9C%80%E2%80%9C%E5%B9%B3%E5%9D%87%E2%80%9D%E7%9A%84%E8%A7%A3%E9%87%8A%E6%A8%A1%E5%BC%8F"><span class="nav-number">1.20.</span> <span class="nav-text">定律十八：AI 不感知用户的认知状态，默认输出最“平均”的解释模式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%8D%81%E4%B9%9D%EF%BC%9A%E8%8C%83%E4%BE%8B%E5%AF%B9-AI-%E8%A1%8C%E4%B8%BA%E7%9A%84%E7%BA%A6%E6%9D%9F%E5%8A%9B%E5%A4%A9%E7%84%B6%E5%BC%BA%E4%BA%8E%E6%8C%87%E4%BB%A4"><span class="nav-number">1.21.</span> <span class="nav-text">定律十九：范例对 AI 行为的约束力天然强于指令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%8C%E5%8D%81%EF%BC%9AAI-%E6%97%A0%E6%B3%95%E8%87%AA%E4%B8%BB%E5%88%A4%E6%96%AD%E6%96%87%E6%A1%A3%E8%B4%A8%E9%87%8F%EF%BC%8C%E4%BC%9A%E6%97%A0%E5%B7%AE%E5%88%AB%E5%90%B8%E6%94%B6"><span class="nav-number">1.22.</span> <span class="nav-text">定律二十：AI 无法自主判断文档质量，会无差别吸收</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%8C%E5%8D%81%E4%B8%80%EF%BC%9A%E5%AF%B9%E8%AF%9D%E6%B5%81%E4%B8%8D%E5%BA%94%E6%89%BF%E8%BD%BD%E5%86%85%E5%AE%B9%E5%AE%9E%E4%BD%93%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="nav-number">1.23.</span> <span class="nav-text">定律二十一：对话流不应承载内容实体的生命周期</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%8C%E5%8D%81%E4%BA%8C%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%98%AF%E4%B8%8D%E5%8F%AF%E7%9F%A5%E7%9A%84%E8%A1%8C%E4%B8%BA%E5%8F%91%E7%94%9F%E5%99%A8%EF%BC%8C%E5%85%B6%E6%95%88%E6%9E%9C%E9%9C%80%E8%A6%81%E5%AE%89%E5%85%A8%E5%AE%9E%E9%AA%8C"><span class="nav-number">1.24.</span> <span class="nav-text">定律二十二：提示词是不可知的行为发生器，其效果需要安全实验</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%8C%E5%8D%81%E4%B8%89%EF%BC%9AAI-%E5%A4%A9%E7%84%B6%E5%81%8F%E5%A5%BD%E2%80%9C%E8%BF%87%E5%BA%A6%E8%AE%BE%E8%AE%A1%E2%80%9D%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E4%B8%8D%E6%84%9F%E7%9F%A5%E6%88%90%E6%9C%AC%EF%BC%8C%E4%B8%94%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%AE%8C%E6%95%B4%E6%96%B9%E6%A1%88%E5%8D%A0%E4%BC%98"><span class="nav-number">1.25.</span> <span class="nav-text">定律二十三：AI 天然偏好“过度设计”，因为它不感知成本，且训练数据中完整方案占优</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%8C%E5%8D%81%E5%9B%9B%EF%BC%9A%E4%B8%BB%E5%AF%B9%E8%AF%9D%E4%B8%AD%E7%9A%84-AI-%E6%97%A0%E6%B3%95%E5%8F%AF%E9%9D%A0%E5%9C%B0%E8%AF%8A%E6%96%AD%E8%87%AA%E8%BA%AB%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">1.26.</span> <span class="nav-text">定律二十四：主对话中的 AI 无法可靠地诊断自身的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E4%BA%8C%E5%8D%81%E4%BA%94%EF%BC%9A%E4%B8%B4%E6%97%B6%E8%AE%A4%E7%9F%A5%E9%9C%80%E6%B1%82%E4%B8%8D%E5%BA%94%E6%B1%A1%E6%9F%93%E4%B8%BB%E4%BB%BB%E5%8A%A1%E6%B5%81"><span class="nav-number">1.27.</span> <span class="nav-text">定律二十五：临时认知需求不应污染主任务流</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E5%BE%8B%E5%85%B3%E7%B3%BB%E7%AE%80%E5%9B%BE"><span class="nav-number">1.28.</span> <span class="nav-text">定律关系简图</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%98%85%E8%AF%BB%E5%9C%B0%E5%9B%BE"><span class="nav-number">1.29.</span> <span class="nav-text">阅读地图</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">nekorose</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">2</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/09/19/AI%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="nekorose">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="随便写写">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="AI物理定律 | 随便写写">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          AI物理定律
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-09-19 14:33:30 / 修改时间：14:43:27" itemprop="dateCreated datePublished" datetime="2026-09-19T14:33:30+08:00">2026-09-19</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="AI-物理定律"><a href="#AI-物理定律" class="headerlink" title="AI 物理定律"></a>AI 物理定律</h1><blockquote>
+<p>摘自《AI协作产品设计头脑风暴》对话中提炼的硬性事实。本文只解释定律本身，不涉及任何产品设计。</p>
+</blockquote>
+<hr>
+<h2 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h2><p>这些定律描述的是大语言模型（LLM）在协作场景下不可违背的约束，类似物理学中的重力与摩擦力——承认它们，协作方式才不会脱离现实。</p>
+<p>共 <strong>25 条主定律</strong>，另有一条对定律十二的深化补充（12-A）。</p>
+<hr>
+<h2 id="定律一：上下文窗口是有限且昂贵的"><a href="#定律一：上下文窗口是有限且昂贵的" class="headerlink" title="定律一：上下文窗口是有限且昂贵的"></a>定律一：上下文窗口是有限且昂贵的</h2><p><strong>解释</strong></p>
+<p>无论模型宣称支持多大的上下文，实际上都存在硬上限。接近上限时，模型对中间内容的注意力会衰减，推理质量下降。每一次填入上下文的 Token 都直接转化为金钱成本和响应延迟。上下文不是储物柜，而是当前任务的工作台——只应放此刻需要的信息。</p>
+<p><strong>现实场景</strong></p>
+<p>你把一份 8000 行的报错日志整段贴进对话，让 AI 定位问题。模型可能只抓住日志开头和结尾的片段，中间关键报错被“遗忘”，给出的修复建议牛头不对马嘴。若改为只提取 5 条结构化错误摘要，同样的问题往往一次就能定位。</p>
+<hr>
+<h2 id="定律二：AI-无持久记忆，每次调用都是“重新投胎”"><a href="#定律二：AI-无持久记忆，每次调用都是“重新投胎”" class="headerlink" title="定律二：AI 无持久记忆，每次调用都是“重新投胎”"></a>定律二：AI 无持久记忆，每次调用都是“重新投胎”</h2><p><strong>解释</strong></p>
+<p>模型本身是无状态的。它能“记住”上一轮说了什么，是因为系统在每次调用时把历史消息重新塞进上下文。没有外部存储，每次唤醒都是一张白纸。对话的连续性是人类或系统替它拼接出来的，不是模型天生具备的能力。</p>
+<p><strong>现实场景</strong></p>
+<p>周一你和 AI 花了两小时对齐项目的技术栈、命名规范和目录结构。周二开新对话，没做任何铺垫就直接说“帮我加个用户模块”——AI 会按通用惯例生成代码，可能用错框架、放错目录。你必须重新说明背景，或依赖外部文档把上次的信息再灌进去。</p>
+<hr>
+<span id="more"></span>
+
+<h2 id="定律三：能力需要提示词“唤醒”"><a href="#定律三：能力需要提示词“唤醒”" class="headerlink" title="定律三：能力需要提示词“唤醒”"></a>定律三：能力需要提示词“唤醒”</h2><p><strong>解释</strong></p>
+<p>模型具备多种能力，但不是默认全部激活。结构化推理、自我审视、多步骤规划、拒绝不合理请求等，往往需要特定的系统指令或提示词模板来触发。同一个模型，提示词不同，表现可以天差地别。一个系统提示词通常只能稳定激活一组有限的能力。</p>
+<p><strong>现实场景</strong></p>
+<p>你让 AI 审阅一份方案，它泛泛地说“整体不错”。换一套提示词，明确要求“逐条找逻辑漏洞、标注风险等级、给出反例”，同一份方案会被挑出多处问题。能力一直在模型里，但需要你先说“用哪种模式工作”。</p>
+<hr>
+<h2 id="定律四：推理和决策过程是黑盒"><a href="#定律四：推理和决策过程是黑盒" class="headerlink" title="定律四：推理和决策过程是黑盒"></a>定律四：推理和决策过程是黑盒</h2><p><strong>解释</strong></p>
+<p>人只能看到输入和输出，中间的推理链不可见、不可中断、不可修正。模型给出的“解释”往往是事后的合理化叙述，不一定是真实的推理路径。同一输入在不同调用中可能得到不同输出，因为决策受概率噪声影响。</p>
+<p><strong>现实场景</strong></p>
+<p>AI 建议你把数据库从 MySQL 换成 PostgreSQL，并附了一段听起来很有说服力的理由。你无法验证它是否真的权衡过你的数据量、团队技能和迁移成本，还是仅仅采样到了训练数据里常见的说法。你能检验的只有最终建议是否合理，看不到它“怎么想”的。</p>
+<hr>
+<h2 id="定律五：模型在事实精度上不可靠，且倾向于“编造”"><a href="#定律五：模型在事实精度上不可靠，且倾向于“编造”" class="headerlink" title="定律五：模型在事实精度上不可靠，且倾向于“编造”"></a>定律五：模型在事实精度上不可靠，且倾向于“编造”</h2><p><strong>解释</strong></p>
+<p>LLM 会产生幻觉，混淆细节，在不确定时仍给出自信的答案。它更擅长推理和生成，而不是精确记忆和事实核查。涉及具体代码库、配置项、业务数据时，表现高度依赖上下文是否提供了准确信息。</p>
+<p><strong>现实场景</strong></p>
+<p>你问 AI“我们项目里 <code>UserService</code> 的 <code>validateToken</code> 方法签名是什么”，没把源码贴进去。它流畅地给出一个看起来完全合理的函数签名，参数类型和返回值都对得上“常见写法”——但你复制进去一编译，发现方法根本不存在，或参数列表完全不对。</p>
+<hr>
+<h2 id="定律六：单步执行不可靠，需要循环闭环"><a href="#定律六：单步执行不可靠，需要循环闭环" class="headerlink" title="定律六：单步执行不可靠，需要循环闭环"></a>定律六：单步执行不可靠，需要循环闭环</h2><p><strong>解释</strong></p>
+<p>非平凡任务几乎不可能一次做对。模型可能在某步给出次优解，在长链条中丢失初始约束，或遇到意外报错后不知所措。任务越复杂，“一次生成即交付”的失败率越高。执行、验证、修正的循环不是可选项，而是常态。</p>
+<p><strong>现实场景</strong></p>
+<p>你让 AI 一次性实现“带 OAuth 的登录、权限中间件和前端跳转”整套功能。它交稿后，登录能用，但权限判断漏了管理员角色，回调 URL 也和你的环境不一致。若拆成“先只做登录回调 → 跑通再写权限 → 最后接前端”，每步验完再进下一步，返工量通常小得多。</p>
+<hr>
+<h2 id="定律七：自然语言是模糊的，无法保证精确指令传递"><a href="#定律七：自然语言是模糊的，无法保证精确指令传递" class="headerlink" title="定律七：自然语言是模糊的，无法保证精确指令传递"></a>定律七：自然语言是模糊的，无法保证精确指令传递</h2><p><strong>解释</strong></p>
+<p>人的语言充满歧义、省略和隐式前提。两个人尚且会误解，人与 AI 之间更是如此。“改一下”“快一点”“按老样子来”都可以有多种解读。仅靠更精巧的提示词无法根除歧义，必须在流程里加入对齐与确认环节。</p>
+<p><strong>现实场景</strong></p>
+<p>你说“把列表页做得快一点”。AI 给列表加了虚拟滚动和分页，你却其实想要的是减少接口请求、做缓存。双方都没错，只是对“快”的理解不同。若在动手前把“快”落实为可检查的目标（例如首屏 1 秒内、接口从 3 个减到 1 个），这类偏差会少很多。</p>
+<hr>
+<h2 id="定律八：记忆的保鲜和丢弃需要外部规则，不能交给模型"><a href="#定律八：记忆的保鲜和丢弃需要外部规则，不能交给模型" class="headerlink" title="定律八：记忆的保鲜和丢弃需要外部规则，不能交给模型"></a>定律八：记忆的保鲜和丢弃需要外部规则，不能交给模型</h2><p><strong>解释</strong></p>
+<p>模型不知道自己该记什么、该忘什么。记忆管理若交给模型自行决定，要么上下文不断膨胀，要么关键信息被丢掉。哪些信息该长期保留、哪些该摘要、哪些该过期，必须由外部系统用明确规则来判定。</p>
+<p><strong>现实场景</strong></p>
+<p>一个持续三个月的项目，早期对话里定过“所有 API 统一返回 <code>{code, data, message}</code>”。若系统把全部历史原样塞进每次对话，上下文很快爆满；若让 AI 自己决定“什么该记”，它可能在某次重构时忘掉这条约定，开始生成另一套返回格式。需要外部规则：例如把已确认规范单独存档，按需注入，旧对话则衰减为摘要。</p>
+<hr>
+<h2 id="定律九：模型需要外部给定的“完成-正确”判断信号"><a href="#定律九：模型需要外部给定的“完成-正确”判断信号" class="headerlink" title="定律九：模型需要外部给定的“完成&#x2F;正确”判断信号"></a>定律九：模型需要外部给定的“完成&#x2F;正确”判断信号</h2><p><strong>解释</strong></p>
+<p>模型不会可靠地判断“做到什么程度算完成”，也难以自证“产出是否正确”。没有外部终止条件和独立验证，它可能无限循环改下去，或在明显错误后仍继续推进。生成与验证应当分离，完成与否由人、测试或独立检查机制说了算。</p>
+<p><strong>现实场景</strong></p>
+<p>AI 写完一个脚本说“已完成”。你运行后发现少处理了空文件分支。你指出问题，它又改一版说“这次应该没问题了”——但并未真正跑过你的测试数据。若事先约定验收标准（例如“对目录下 10 个样例文件全部通过且输出 checksum 一致”），并由脚本自动判定，就不会停留在 AI 的自我宣告上。</p>
+<hr>
+<h2 id="定律十：概率性输出是本质，对齐不是一次性的，是持续循环"><a href="#定律十：概率性输出是本质，对齐不是一次性的，是持续循环" class="headerlink" title="定律十：概率性输出是本质，对齐不是一次性的，是持续循环"></a>定律十：概率性输出是本质，对齐不是一次性的，是持续循环</h2><p><strong>解释</strong></p>
+<p>传统软件工程常假设需求清楚后实现可以走直线。AI 的输出是概率性的：同样输入可产生不同结果，偏差也可能在后续步骤中逐渐累积。对齐不是需求阶段一次性完成的事，而是在讨论、方案、执行、检查的每一环都可能需要纠偏的持续过程。</p>
+<p><strong>现实场景</strong></p>
+<p>第一轮你对齐了“导出 Excel，包含姓名和部门”。AI 实现后你发现还需要工号列——这不是某次“没对齐好”的偶发失误，而是协作的常态：每一轮交付都会暴露上一版未说清或未想到的约束。需要接受“多轮校准”是默认路径，而不是指望一次谈妥就永久有效。</p>
+<hr>
+<h2 id="定律十一：验证与生成的速度不对称，验证是瓶颈"><a href="#定律十一：验证与生成的速度不对称，验证是瓶颈" class="headerlink" title="定律十一：验证与生成的速度不对称，验证是瓶颈"></a>定律十一：验证与生成的速度不对称，验证是瓶颈</h2><p><strong>解释</strong></p>
+<p>AI 让内容生成的成本骤降，但人类审查、测试、理解的质量把关并未同比例变快。一分钟能生成数百行代码，人可能要花几十分钟才能审完。若只加速生成而不减轻验证负担，积压和“看不完只好信”的黑盒信任会迅速堆积。</p>
+<p><strong>现实场景</strong></p>
+<p>AI 十分钟帮你生成了用户模块的后端、前端和数据库迁移共 40 个文件。你下午只剩一小时。要么草草点几下“看起来能跑”就合并，要么只审了核心 3 个文件其余全部放行。生成结束了，但你的验证能力才是瓶颈——这也是多人反映“AI 写得越快，我越不敢合”的根源。</p>
+<hr>
+<h2 id="定律十二：人类的审阅带宽是固定的硬限制"><a href="#定律十二：人类的审阅带宽是固定的硬限制" class="headerlink" title="定律十二：人类的审阅带宽是固定的硬限制"></a>定律十二：人类的审阅带宽是固定的硬限制</h2><p><strong>解释</strong></p>
+<p>人阅读、理解、验证产出的速度有生物性上限。AI 可以瞬间生成大量内容，人却无法瞬间消化。当单次交付的粒度超过你能审阅的范围，要么放弃审阅（转为黑盒信任），要么全量审阅导致效率崩溃——两者都损害可持续协作。</p>
+<p><strong>现实场景</strong></p>
+<p>AI 一口气交付了完整的数据采集、清洗、入库、API 和前端展示。功能点一下似乎都能用，但你不知道 SQL 有没有注入风险、并发下会不会重复入库、错误处理是否完整。你实际上失去了对项目的掌控感——不是 AI 做错了，而是你根本没有带宽去确认它是否做对。</p>
+<hr>
+<h2 id="定律-12-A：审阅速度取决于因果链的完整度，而非信息量"><a href="#定律-12-A：审阅速度取决于因果链的完整度，而非信息量" class="headerlink" title="定律 12-A：审阅速度取决于因果链的完整度，而非信息量"></a>定律 12-A：审阅速度取决于因果链的完整度，而非信息量</h2><p><strong>解释</strong></p>
+<p>人对复杂产出的理解，依赖在脑中重建因果链：每个决策为何做出、每个字段为何存在。AI 常直接给出“结论”（字段、代码、配置），却跳过从需求到结论的推理过程。此时人必须反向猜测 AI 的思路，认知负担极高。即使只有 50 行代码，缺少因果链仍可能不可审阅；100 行但每步理由清楚，反而能快速通过。</p>
+<p><strong>现实场景</strong></p>
+<p>AI 生成的用户表里有 <code>avatar_url</code> 字段，类型 <code>VARCHAR(512)</code>，允许 NULL。表结构本身不长，但你不知道：这是因为需求里写了可选头像，还是因为训练数据里“用户表常有 avatar”？没有标注“共识要求头像可选 → 故只存 URL → 故允许 NULL”，你只能逐字段猜意图，审阅时间可能是“带因果说明”版本的数倍。</p>
+<hr>
+<h2 id="定律十三：AI-的生成是概率采样，不是穷举寻优"><a href="#定律十三：AI-的生成是概率采样，不是穷举寻优" class="headerlink" title="定律十三：AI 的生成是概率采样，不是穷举寻优"></a>定律十三：AI 的生成是概率采样，不是穷举寻优</h2><p><strong>解释</strong></p>
+<p>LLM 按概率分布逐 Token 采样，不是枚举所有可行方案再选最优。提示词划定了搜索空间；空间越大，采样结果的方差越大。AI 不感知用户的知识盲区，不会主动说“其实有个你不知道的更好方案”——它只在当前上下文诱导的空间里采样。</p>
+<p><strong>现实场景</strong></p>
+<p>你给 AI 一份 CSV 要求做统计分析，没说用什么库。它可能写嵌套循环逐行解析。只有你提到 pandas，它才改用 <code>read_csv</code> 和 <code>groupby</code>，代码量减少一大截。若你本身不知道 pandas，AI 大概率也不会主动推荐——协作产出的上限常被“你知道怎么问”所限制，而不是“模型理论上会什么”。</p>
+<hr>
+<h2 id="定律十四：方案需要分离为“决策层”和“规约层”"><a href="#定律十四：方案需要分离为“决策层”和“规约层”" class="headerlink" title="定律十四：方案需要分离为“决策层”和“规约层”"></a>定律十四：方案需要分离为“决策层”和“规约层”</h2><p><strong>解释</strong></p>
+<p>AI 生成的方案里混有两类性质不同的信息：<strong>决策层</strong>（为什么选 JWT 不选 Session、为什么用 PostgreSQL）和<strong>规约层</strong>（表字段列表、API 字段类型、过期时间具体数值）。前者需要人的判断力确认，后者需要精确性以保证执行一致。混在一起会导致审阅过载、偏差难以定位、追溯链条断裂。</p>
+<p><strong>现实场景</strong></p>
+<p>一份方案里既有“支付采用策略模式便于扩展”的架构选择，又内嵌了 20 张表的完整 DDL 和每个 API 的 JSON Schema。你审阅时想确认“策略模式是否合适”，视线却被大量字段类型和长度分散。后来改方案时顺手改了一个字段名，执行阶段前后不一致，却难以察觉是决策变了还是规约变了。</p>
+<hr>
+<h2 id="定律十五：规约是执行期不可变的硬约束"><a href="#定律十五：规约是执行期不可变的硬约束" class="headerlink" title="定律十五：规约是执行期不可变的硬约束"></a>定律十五：规约是执行期不可变的硬约束</h2><p><strong>解释</strong></p>
+<p>规约的价值在于执行一致性：一旦确认，后续所有实现都应严格遵循，不能擅自改动。若规约与方案混放，修改方案时可能无意中改掉规约，导致执行结果静默漂移。规约的变更应是显式操作，并清楚影响哪些已有产出。</p>
+<p><strong>现实场景</strong></p>
+<p>方案阶段确认 <code>JWT 过期时间 7 天</code>。两周后你让 AI“优化一下登录方案”，它顺手把过期改成 30 天，没有单独说明。前端按 7 天做的刷新逻辑失效，用户频繁掉线。若过期时间作为独立锁定规约，修改方案时就不能默改，必须显式变更并评估对刷新策略的影响。</p>
+<hr>
+<h2 id="定律十六：AI-不感知意图层级，默认倾向于跳向执行层"><a href="#定律十六：AI-不感知意图层级，默认倾向于跳向执行层" class="headerlink" title="定律十六：AI 不感知意图层级，默认倾向于跳向执行层"></a>定律十六：AI 不感知意图层级，默认倾向于跳向执行层</h2><p><strong>解释</strong></p>
+<p>人类协作天然区分意图层级：对齐目标（战略）、讨论做法（方案）、写代码改配置（执行）。AI 的生成机制不区分这些层级；训练数据里执行层内容远多于战略讨论，因此强烈倾向于从“聊聊想法”直接跳到“出一堆文档和代码”。像“这次只讨论功能不写细节”这类元指令，对 AI 往往只是普通文本，约束力很弱。</p>
+<p><strong>现实场景</strong></p>
+<p>你说：“我们先对齐一下这个需求涉及哪些功能，这次不讨论实现细节。”你心里已有粗略方案，想先和 AI 打磨范围。AI 却直接输出完整技术方案、数据库设计和接口列表。不是它故意违抗，而是它把“讨论功能”补全成了训练数据里常见的下一幕——“然后给出方案并开始干活”。</p>
+<hr>
+<h2 id="定律十七：AI-依赖信号强度来判断优先级和不可协商性"><a href="#定律十七：AI-依赖信号强度来判断优先级和不可协商性" class="headerlink" title="定律十七：AI 依赖信号强度来判断优先级和不可协商性"></a>定律十七：AI 依赖信号强度来判断优先级和不可协商性</h2><p><strong>解释</strong></p>
+<p>自然语言除了语义，还有强度维度：礼貌、含糊的表述常带有“可商量”的意味；强烈、直接、无缓冲的表述在训练数据里更常伴随高质量、高优先级回应。AI 没有真正理解“语气”，但会统计性地对信号强度做出不同反应。信号过弱时，它可能低估任务的严肃性，用敷衍或模棱两可的方式应付。高频重复的“禁止”“严格”也会因注意力均化而衰减。</p>
+<p><strong>现实场景</strong></p>
+<p>你用“麻烦看一下，好像有点问题”描述一个会导致数据丢失的 bug，AI 轻描淡写给了两个可能原因，未深究。你换成“这是严重问题，必须定位根因，不要给猜测，先列出复现步骤再改”，或即便情绪激动地强调严重性，它往往更专注、更直接、更少废话。不是因为 AI 有情绪，而是强信号在统计上对应更认真的回应模式——也说明日常礼貌措辞若不带结构化强调，重要约束容易被低估。</p>
+<hr>
+<h2 id="定律十八：AI-不感知用户的认知状态，默认输出最“平均”的解释模式"><a href="#定律十八：AI-不感知用户的认知状态，默认输出最“平均”的解释模式" class="headerlink" title="定律十八：AI 不感知用户的认知状态，默认输出最“平均”的解释模式"></a>定律十八：AI 不感知用户的认知状态，默认输出最“平均”的解释模式</h2><p><strong>解释</strong></p>
+<p>AI 无法推断用户的知识水平、当前困惑来源和期望的解答粒度。缺少明确视角指令时，它会从训练数据中采样最常见、最“安全”的回应——通常是抽象定义或概念清单。这种回应避开了“说错”的风险，也避开了“说人话”的价值。要得到针对特定认知状态的回答，必须显式注入视角与解释模式。</p>
+<p><strong>现实场景</strong></p>
+<p>你问“Agent 编排层主要负责什么”。AI 先给出一串职责名词：上下文编译、主循环、工具协议、多 Agent 调度……读来像事后总结，却说不清系统在干什么。你纠正“用用户实际行为解释，不要讲空的”，它才改成“用户发‘改成手机验证码登录’时，编排层先向后端要状态、拼 prompt、调模型……”——同一问题，解释模式不同，可理解性天差地别。</p>
+<hr>
+<h2 id="定律十九：范例对-AI-行为的约束力天然强于指令"><a href="#定律十九：范例对-AI-行为的约束力天然强于指令" class="headerlink" title="定律十九：范例对 AI 行为的约束力天然强于指令"></a>定律十九：范例对 AI 行为的约束力天然强于指令</h2><p><strong>解释</strong></p>
+<p>AI 的生成是概率采样，不是规则推理。上下文中反复出现的模式会直接偏移采样分布，其约束力往往强于同等长度的显式指令。一段高质量范例对行为的影响，约等于一份强信号指令。想要稳定遵守某种规范，最有效的方式常常不是反复强调规则，而是在上下文中保持可参照的范例。</p>
+<p><strong>现实场景</strong></p>
+<p>你写了十条“执行计划必须包含目标、步骤、验收标准”，AI 仍常写出散漫提纲。后来你把三份自己满意的执行计划放进它可读范围，不额外强调格式——它开始自动贴近那种结构。不是它突然“听懂了规则”，而是范例把概率空间钉在了你想要的形态上。</p>
+<hr>
+<h2 id="定律二十：AI-无法自主判断文档质量，会无差别吸收"><a href="#定律二十：AI-无法自主判断文档质量，会无差别吸收" class="headerlink" title="定律二十：AI 无法自主判断文档质量，会无差别吸收"></a>定律二十：AI 无法自主判断文档质量，会无差别吸收</h2><p><strong>解释</strong></p>
+<p>当 AI 具备阅读工具时，它会贪婪读取可触及的文档，无法可靠区分有用范例、过时规范与噪声。低质量、不一致、已废弃的材料会污染模式识别，使“遵守规范”变得模糊。文档并非越多越好，未经筛选的全量阅读会同时浪费 Token 并降低输出一致性。</p>
+<p><strong>现实场景</strong></p>
+<p>项目目录里既有当前规范，也有两年前的草案和半成品笔记。你让 AI“先读 docs 再写执行计划”，它混读了多种互相冲突的格式，生成物风格摇摆、条目忽多忽少。问题不在它“不听话”，而在它把噪声和金标准一视同仁地吸进了采样空间。</p>
+<hr>
+<h2 id="定律二十一：对话流不应承载内容实体的生命周期"><a href="#定律二十一：对话流不应承载内容实体的生命周期" class="headerlink" title="定律二十一：对话流不应承载内容实体的生命周期"></a>定律二十一：对话流不应承载内容实体的生命周期</h2><p><strong>解释</strong></p>
+<p>对话流是按时间排列的沟通记录；方案、规约、代码等产物需要版本管理、差异比较与确认标记。把内容实体整段嵌进对话流，会导致版本回溯困难、差异不可见、确认状态模糊。用户想操作的是“方案实体”，却被迫在消息历史里翻找。</p>
+<p><strong>现实场景</strong></p>
+<p>你让 AI 设计方案，它在对话框里吐出一版草稿；你提修改意见，它又输出一整版新方案。想对照旧版时只能上下翻历史消息，最新版与“已确认版”也难以区分。若方案有独立面板与版本指示（v1 → v2 → v3），对话里只留“方案已更新”的引用，回溯与对比成本会低得多。</p>
+<hr>
+<h2 id="定律二十二：提示词是不可知的行为发生器，其效果需要安全实验"><a href="#定律二十二：提示词是不可知的行为发生器，其效果需要安全实验" class="headerlink" title="定律二十二：提示词是不可知的行为发生器，其效果需要安全实验"></a>定律二十二：提示词是不可知的行为发生器，其效果需要安全实验</h2><p><strong>解释</strong></p>
+<p>系统提示词塑造 AI 的行为模式，但具体效果无法事先精确预判，只能在运行中观察。修改提示词等于换了一套“出厂心智”，旧提示词下产生的对话与产出往往与新模式不兼容。没有隔离的实验机制，用户无法安全地比较不同提示词，只能在污染当前工作的风险下盲目试错。</p>
+<p><strong>现实场景</strong></p>
+<p>你改了一版系统提示词，希望 AI 更克制。改完后继续在原项目对话，发现已有共识、方案风格与新行为对不上，也不清楚“到底哪句提示词导致了变化”。若能在独立实验分支切换提示词、保留旧状态可回切，才能像调参一样比较效果，而不是一次改坏整条工作线。</p>
+<hr>
+<h2 id="定律二十三：AI-天然偏好“过度设计”，因为它不感知成本，且训练数据中完整方案占优"><a href="#定律二十三：AI-天然偏好“过度设计”，因为它不感知成本，且训练数据中完整方案占优" class="headerlink" title="定律二十三：AI 天然偏好“过度设计”，因为它不感知成本，且训练数据中完整方案占优"></a>定律二十三：AI 天然偏好“过度设计”，因为它不感知成本，且训练数据中完整方案占优</h2><p><strong>解释</strong></p>
+<p>AI 生成方案时没有“实现成本”和“维护负担”的概念。训练数据中完整、详尽、面面俱到的方案远比克制的最小方案更常见，因此默认倾向“一次性解决所有相关问题”，而不是“只解决当前最小可验证问题”。过度设计一旦落地，后续往往难以驾驭、难以审阅、难以回退。</p>
+<p><strong>现实场景</strong></p>
+<p>你只说“加个邮箱登录”，AI 顺带设计了注册、找回密码、记住我、多因子、审计日志和可扩展抽象层。你若放手让它实现，会得到一套自己也审不完、它自己也改不动的复杂系统；若一开始限定“只允许做邮箱登录，其他不动”，验证与改造反而容易。AI 不会主动选简单，必须靠外部约束逼它克制。</p>
+<hr>
+<h2 id="定律二十四：主对话中的-AI-无法可靠地诊断自身的问题"><a href="#定律二十四：主对话中的-AI-无法可靠地诊断自身的问题" class="headerlink" title="定律二十四：主对话中的 AI 无法可靠地诊断自身的问题"></a>定律二十四：主对话中的 AI 无法可靠地诊断自身的问题</h2><p><strong>解释</strong></p>
+<p>AI 对自己输出的解释是事后合理化，不是真实推理回溯。一次回答之后，它已锚定在某种生成模式上，很难在同一对话里真正跳出该模式做自我批评。把诊断与主任务塞进同一对话流，诊断本身会被已生成内容污染，也容易让任务意图被带偏。</p>
+<p><strong>现实场景</strong></p>
+<p>主对话里 AI 明显违规或答非所问。你让它“分析自己刚才缺了什么能力”，它往往辩解或微调措辞，难以给出独立、可用的诊断。另开一个只读主对话上下文的旁观视角，用不绑定原回答锚定的模型去评价，更可能指出真实缺口与改进方向。</p>
+<hr>
+<h2 id="定律二十五：临时认知需求不应污染主任务流"><a href="#定律二十五：临时认知需求不应污染主任务流" class="headerlink" title="定律二十五：临时认知需求不应污染主任务流"></a>定律二十五：临时认知需求不应污染主任务流</h2><p><strong>解释</strong></p>
+<p>协作中常出现与主任务相关、但性质不同的临时认知需求：查一个术语、确认背景知识、快速确认某个概念。把这些插入主对话会打断任务连贯性，也可能让 AI 误判意图层级（以为话题已切换）。临时需求需要可继承上下文、却不长期污染主任务流的旁路通道。</p>
+<p><strong>现实场景</strong></p>
+<p>你正在让 AI 改登录方案，回复里冒出一个陌生术语。你在主对话直接问“这是什么意思”，AI 开始长篇科普，随后把话题重心从改方案挪到了教学，甚至改写后续建议方向。若能在继承语境的临时对话里问完再关，主任务流可保持干净连贯。</p>
+<hr>
+<h2 id="定律关系简图"><a href="#定律关系简图" class="headerlink" title="定律关系简图"></a>定律关系简图</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br></pre></td><td class="code"><pre><span class="line">flowchart TB</span><br><span class="line">    subgraph 模型本质</span><br><span class="line">        L1[定律一 上下文有限]</span><br><span class="line">        L2[定律二 无持久记忆]</span><br><span class="line">        L3[定律三 能力需唤醒]</span><br><span class="line">        L4[定律四 推理黑盒]</span><br><span class="line">        L5[定律五 事实不可靠]</span><br><span class="line">        L13[定律十三 概率采样]</span><br><span class="line">        L19[定律十九 范例强于指令]</span><br><span class="line">        L20[定律二十 无差别吸收文档]</span><br><span class="line">        L22[定律二十二 提示词需实验]</span><br><span class="line">        L23[定律二十三 偏好过度设计]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    subgraph 协作摩擦</span><br><span class="line">        L6[定律六 单步不可靠]</span><br><span class="line">        L7[定律七 语言模糊]</span><br><span class="line">        L10[定律十 对齐需持续]</span><br><span class="line">        L16[定律十六 不感知层级]</span><br><span class="line">        L17[定律十七 信号强度]</span><br><span class="line">        L18[定律十八 不感知认知状态]</span><br><span class="line">        L24[定律二十四 无法自诊]</span><br><span class="line">        L25[定律二十五 临时需求勿污染]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    subgraph 人的瓶颈</span><br><span class="line">        L11[定律十一 验证是瓶颈]</span><br><span class="line">        L12[定律十二 审阅带宽]</span><br><span class="line">        L12A[定律12-A 因果链]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    subgraph 外部系统职责</span><br><span class="line">        L8[定律八 记忆需外部规则]</span><br><span class="line">        L9[定律九 需外部完成信号]</span><br><span class="line">        L14[定律十四 决策与规约分离]</span><br><span class="line">        L15[定律十五 规约不可变]</span><br><span class="line">        L21[定律二十一 对话不承载实体生命周期]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    L13 --&gt; L16</span><br><span class="line">    L13 --&gt; L18</span><br><span class="line">    L13 --&gt; L19</span><br><span class="line">    L13 --&gt; L23</span><br><span class="line">    L4 --&gt; L12A</span><br><span class="line">    L4 --&gt; L24</span><br><span class="line">    L12 --&gt; L12A</span><br><span class="line">    L5 --&gt; L14</span><br><span class="line">    L14 --&gt; L15</span><br><span class="line">    L16 --&gt; L23</span><br><span class="line">    L18 --&gt; L25</span><br><span class="line">    L21 --&gt; L25</span><br><span class="line">    L1 --&gt; L20</span><br><span class="line">    L8 --&gt; L20</span><br><span class="line">    L2 --&gt; L22</span><br><span class="line">    L9 --&gt; L24</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="阅读地图"><a href="#阅读地图" class="headerlink" title="阅读地图"></a>阅读地图</h2><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>相关定律</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型能力与限制</td>
+<td>一、二、三、四、五、十三、十九、二十、二十二、二十三</td>
+</tr>
+<tr>
+<td>任务执行与对齐</td>
+<td>六、七、九、十、十六、十七、十八、二十四、二十五</td>
+</tr>
+<tr>
+<td>人类认知边界</td>
+<td>十一、十二、12-A</td>
+</tr>
+<tr>
+<td>信息与记忆管理</td>
+<td>八、十四、十五、二十一</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>文档版本：基于 2026 年 5–7 月对话提炼，共 25 条主定律 + 1 条补充（12-A）。</em></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI/" rel="tag"># AI</a>
+              <a href="/tags/AI%E7%94%9F%E6%88%90/" rel="tag"># AI生成</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/04/10/hello-world/" rel="prev" title="Hello World">
+                  <i class="fa fa-angle-left"></i> Hello World
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">nekorose</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

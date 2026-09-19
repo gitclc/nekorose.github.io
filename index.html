@@ -84,6 +84,7 @@
       <h1 class="site-title">随便写写</h1>
       <i class="logo-line"></i>
     </a>
+      <p class="site-subtitle" itemprop="description">比昨天进步一点点就好</p>
   </div>
 
   <div class="site-nav-right">
@@ -132,6 +133,10 @@
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
   </nav>
 </div>
 
@@ -155,7 +160,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/04/11/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0/">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/09/19/AI%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -173,7 +178,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/04/11/%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0/" class="post-title-link" itemprop="url">第一篇文章</a>
+          <a href="/2026/09/19/AI%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B/" class="post-title-link" itemprop="url">AI物理定律</a>
         </h2>
 
         <div class="post-meta-container">
@@ -185,7 +190,7 @@
       <span class="post-meta-item-text">发表于</span>
       
 
-      <time title="创建时间：2026-04-11 00:00:53 / 修改时间：00:01:19" itemprop="dateCreated datePublished" datetime="2026-04-11T00:00:53+08:00">2026-04-11</time>
+      <time title="创建时间：2026-09-19 14:33:30 / 修改时间：14:43:27" itemprop="dateCreated datePublished" datetime="2026-09-19T14:33:30+08:00">2026-09-19</time>
     </span>
 
   
@@ -198,8 +203,31 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>测试一下</p>
-
+          <h1 id="AI-物理定律"><a href="#AI-物理定律" class="headerlink" title="AI 物理定律"></a>AI 物理定律</h1><blockquote>
+<p>摘自《AI协作产品设计头脑风暴》对话中提炼的硬性事实。本文只解释定律本身，不涉及任何产品设计。</p>
+</blockquote>
+<hr>
+<h2 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h2><p>这些定律描述的是大语言模型（LLM）在协作场景下不可违背的约束，类似物理学中的重力与摩擦力——承认它们，协作方式才不会脱离现实。</p>
+<p>共 <strong>25 条主定律</strong>，另有一条对定律十二的深化补充（12-A）。</p>
+<hr>
+<h2 id="定律一：上下文窗口是有限且昂贵的"><a href="#定律一：上下文窗口是有限且昂贵的" class="headerlink" title="定律一：上下文窗口是有限且昂贵的"></a>定律一：上下文窗口是有限且昂贵的</h2><p><strong>解释</strong></p>
+<p>无论模型宣称支持多大的上下文，实际上都存在硬上限。接近上限时，模型对中间内容的注意力会衰减，推理质量下降。每一次填入上下文的 Token 都直接转化为金钱成本和响应延迟。上下文不是储物柜，而是当前任务的工作台——只应放此刻需要的信息。</p>
+<p><strong>现实场景</strong></p>
+<p>你把一份 8000 行的报错日志整段贴进对话，让 AI 定位问题。模型可能只抓住日志开头和结尾的片段，中间关键报错被“遗忘”，给出的修复建议牛头不对马嘴。若改为只提取 5 条结构化错误摘要，同样的问题往往一次就能定位。</p>
+<hr>
+<h2 id="定律二：AI-无持久记忆，每次调用都是“重新投胎”"><a href="#定律二：AI-无持久记忆，每次调用都是“重新投胎”" class="headerlink" title="定律二：AI 无持久记忆，每次调用都是“重新投胎”"></a>定律二：AI 无持久记忆，每次调用都是“重新投胎”</h2><p><strong>解释</strong></p>
+<p>模型本身是无状态的。它能“记住”上一轮说了什么，是因为系统在每次调用时把历史消息重新塞进上下文。没有外部存储，每次唤醒都是一张白纸。对话的连续性是人类或系统替它拼接出来的，不是模型天生具备的能力。</p>
+<p><strong>现实场景</strong></p>
+<p>周一你和 AI 花了两小时对齐项目的技术栈、命名规范和目录结构。周二开新对话，没做任何铺垫就直接说“帮我加个用户模块”——AI 会按通用惯例生成代码，可能用错框架、放错目录。你必须重新说明背景，或依赖外部文档把上次的信息再灌进去。</p>
+<hr>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2026/09/19/AI%E7%89%A9%E7%90%86%E5%AE%9A%E5%BE%8B/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
